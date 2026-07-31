@@ -1,0 +1,1287 @@
+{
+    "name": "01 - Generación de propuesta y envío a revisión",
+    "flow": [
+        {
+            "id": 2,
+            "module": "airtable:TriggerWatchRecords",
+            "version": 3,
+            "parameters": {
+                "base": "appCNigSN0CYSA3r4",
+                "view": "viwBKcvED4xkAfrsL",
+                "table": "tbl22ijALHcIbojCC",
+                "config": {
+                    "labelField": "ID del brief",
+                    "triggerField": "Fecha de creación"
+                },
+                "formula": "",
+                "maxRecords": 10,
+                "__IMTCONN__": 10172834,
+                "useColumnId": false
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0,
+                    "name": "Detectar briefs pendientes"
+                },
+                "restore": {
+                    "parameters": {
+                        "base": {
+                            "label": "Gestión de Briefs Creativos"
+                        },
+                        "view": {
+                            "label": "pendientes"
+                        },
+                        "table": {
+                            "label": "Briefs creativos"
+                        },
+                        "config": {
+                            "nested": {
+                                "labelField": {
+                                    "label": "ID del brief"
+                                },
+                                "triggerField": {
+                                    "label": "Fecha de creación"
+                                }
+                            }
+                        },
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable3"
+                            },
+                            "label": "Meli's Airtable OAuth connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "config",
+                        "spec": [
+                            {
+                                "name": "triggerField",
+                                "type": "select",
+                                "label": "Trigger field",
+                                "required": true
+                            },
+                            {
+                                "name": "triggerField",
+                                "type": "hidden"
+                            },
+                            {
+                                "name": "labelField",
+                                "type": "select",
+                                "label": "Label field",
+                                "required": true
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Trigger configuration"
+                    },
+                    {
+                        "name": "maxRecords",
+                        "type": "integer",
+                        "label": "Limit",
+                        "required": true
+                    },
+                    {
+                        "name": "view",
+                        "type": "select",
+                        "label": "View"
+                    },
+                    {
+                        "name": "formula",
+                        "type": "text",
+                        "label": "Formula"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "ID del brief",
+                        "type": "number",
+                        "label": "ID del brief"
+                    },
+                    {
+                        "name": "Cliente",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Cliente"
+                    },
+                    {
+                        "name": "Producto o servicio",
+                        "type": "text",
+                        "label": "Producto o servicio"
+                    },
+                    {
+                        "name": "Objetivo",
+                        "type": "text",
+                        "label": "Objetivo",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Público objetivo",
+                        "type": "text",
+                        "label": "Público objetivo",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Tono de comunicación",
+                        "type": "text",
+                        "label": "Tono de comunicación"
+                    },
+                    {
+                        "name": "Canal",
+                        "type": "text",
+                        "label": "Canal"
+                    },
+                    {
+                        "name": "Idea semilla",
+                        "type": "text",
+                        "label": "Idea semilla",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Estado",
+                        "type": "text",
+                        "label": "Estado"
+                    },
+                    {
+                        "name": "Propuesta generada por IA",
+                        "type": "text",
+                        "label": "Propuesta generada por IA",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Comentarios del revisor",
+                        "type": "text",
+                        "label": "Comentarios del revisor",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Aprobado por humano",
+                        "type": "boolean",
+                        "label": "Aprobado por humano"
+                    },
+                    {
+                        "name": "Fecha de creación",
+                        "type": "date",
+                        "label": "Fecha de creación"
+                    },
+                    {
+                        "name": "Ejecuciones",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Ejecuciones"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "openai-gpt-3:askAnything",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "model": "gpt-5-mini",
+                "textPrompt": "Actuá como especialista en creatividad publicitaria.\n\nGenerá una propuesta creativa profesional utilizando únicamente la información del brief recibido.\n\nProducto o servicio:{{2.`Producto o servicio`}} \nObjetivo: {{2.Objetivo}}\nPúblico objetivo:{{2.`Público objetivo`}} \nTono de comunicación:{{2.`Tono de comunicación`}}\nCanal: {{2.Canal}}\nIdea semilla: {{2.`Idea semilla`}}\n\nLa respuesta debe incluir:\n\nConcepto creativo:\nDescripción de la propuesta:\nMensaje principal:\nLlamado a la acción:\nJustificación estratégica:\n\nNo inventes información que no figure en el brief. Redactá de manera clara, profesional y lista para revisión humana."
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0,
+                    "name": "Generar propuesta creativa "
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "label": "GPT-5 miniA balanced, quick choice for clearly defined tasks needing reliable answers rather than deep analysis"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "gpt-5.6-sol",
+                                "gpt-5.6-terra",
+                                "gpt-5.6-luna",
+                                "gpt-5.5",
+                                "gpt-5.4-nano",
+                                "gpt-5.4-mini",
+                                "gpt-5.4",
+                                "gpt-5.3-chat-latest",
+                                "gpt-5.2",
+                                "gpt-5.1",
+                                "gpt-5",
+                                "gpt-5-nano",
+                                "gpt-5-mini"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "textPrompt",
+                        "type": "text",
+                        "label": "Text prompt",
+                        "required": true
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 9,
+                    "module": "airtable:ActionCreateRecord",
+                    "version": 3,
+                    "parameters": {
+                        "__IMTCONN__": 10172834
+                    },
+                    "mapper": {
+                        "base": "appCNigSN0CYSA3r4",
+                        "table": "tblXwbDVT0nAuj74i",
+                        "record": {
+                            "fld9iJ282fAZLv9yJ": "GPT-5 mini",
+                            "fldBaM51yhu8pI3md": "0",
+                            "fldD55RBlTrf8p9W5": "{{4.error}}",
+                            "fldFGqxmYUwwnYEWW": "0",
+                            "fldXKeb9F1pjsgOOr": [
+                                "{{2.id}}"
+                            ],
+                            "fldaLJ4qRkZXZoyA0": "{{now}}"
+                        },
+                        "typecast": false,
+                        "useColumnId": false
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 600,
+                            "y": 150,
+                            "name": "Registrar error de IA"
+                        },
+                        "restore": {
+                            "expect": {
+                                "base": {
+                                    "label": "Gestión de Briefs Creativos"
+                                },
+                                "table": {
+                                    "label": "Ejecuciones",
+                                    "nested": [
+                                        {
+                                            "name": "record",
+                                            "spec": [
+                                                {
+                                                    "name": "fldXKeb9F1pjsgOOr",
+                                                    "spec": {
+                                                        "label": "Record ID"
+                                                    },
+                                                    "type": "array",
+                                                    "label": "Brief"
+                                                },
+                                                {
+                                                    "name": "fldaLJ4qRkZXZoyA0",
+                                                    "time": true,
+                                                    "type": "date",
+                                                    "label": "Fecha y hora"
+                                                },
+                                                {
+                                                    "mode": "edit",
+                                                    "name": "fldLkGhlUNNBy04sZ",
+                                                    "type": "select",
+                                                    "label": "Resultado",
+                                                    "dynamic": true,
+                                                    "options": [
+                                                        {
+                                                            "label": "Éxito",
+                                                            "value": "Éxito"
+                                                        },
+                                                        {
+                                                            "label": "Error",
+                                                            "value": "Error"
+                                                        }
+                                                    ],
+                                                    "validate": false
+                                                },
+                                                {
+                                                    "name": "fldD55RBlTrf8p9W5",
+                                                    "type": "text",
+                                                    "label": "Mensaje de error",
+                                                    "multiline": true
+                                                },
+                                                {
+                                                    "name": "fld9iJ282fAZLv9yJ",
+                                                    "type": "text",
+                                                    "label": "Modelo de IA utilizado"
+                                                },
+                                                {
+                                                    "name": "fldBaM51yhu8pI3md",
+                                                    "type": "number",
+                                                    "label": "Tokens estimados"
+                                                },
+                                                {
+                                                    "name": "fldFGqxmYUwwnYEWW",
+                                                    "type": "number",
+                                                    "label": "Costo estimado"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Record"
+                                        }
+                                    ]
+                                },
+                                "record": {
+                                    "nested": {
+                                        "fldLkGhlUNNBy04sZ": {
+                                            "mode": "edit"
+                                        },
+                                        "fldXKeb9F1pjsgOOr": {
+                                            "mode": "chose",
+                                            "items": [
+                                                null
+                                            ]
+                                        }
+                                    }
+                                },
+                                "typecast": {
+                                    "mode": "chose"
+                                },
+                                "useColumnId": {
+                                    "mode": "chose"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "airtable3"
+                                    },
+                                    "label": "Meli's Airtable OAuth connection (User ID: usrh03kQq8ADvQWf6)"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:airtable3,airtable2",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "base",
+                                "type": "select",
+                                "label": "Base",
+                                "required": true
+                            },
+                            {
+                                "name": "typecast",
+                                "type": "boolean",
+                                "label": "Smart links",
+                                "required": true
+                            },
+                            {
+                                "name": "useColumnId",
+                                "type": "boolean",
+                                "label": "Use Column ID",
+                                "required": true
+                            },
+                            {
+                                "name": "table",
+                                "type": "select",
+                                "label": "Table",
+                                "required": true
+                            },
+                            {
+                                "name": "record",
+                                "spec": [
+                                    {
+                                        "name": "fldXKeb9F1pjsgOOr",
+                                        "spec": {
+                                            "name": "value",
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Brief"
+                                    },
+                                    {
+                                        "name": "fldaLJ4qRkZXZoyA0",
+                                        "time": true,
+                                        "type": "date",
+                                        "label": "Fecha y hora"
+                                    },
+                                    {
+                                        "mode": "edit",
+                                        "name": "fldLkGhlUNNBy04sZ",
+                                        "type": "select",
+                                        "label": "Resultado"
+                                    },
+                                    {
+                                        "name": "fldD55RBlTrf8p9W5",
+                                        "type": "text",
+                                        "label": "Mensaje de error"
+                                    },
+                                    {
+                                        "name": "fld9iJ282fAZLv9yJ",
+                                        "type": "text",
+                                        "label": "Modelo de IA utilizado"
+                                    },
+                                    {
+                                        "name": "fldBaM51yhu8pI3md",
+                                        "type": "number",
+                                        "label": "Tokens estimados"
+                                    },
+                                    {
+                                        "name": "fldFGqxmYUwwnYEWW",
+                                        "type": "number",
+                                        "label": "Costo estimado"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Record"
+                            }
+                        ],
+                        "interface": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "createdTime",
+                                "type": "date",
+                                "label": "Created Time"
+                            },
+                            {
+                                "name": "ID de ejecución",
+                                "type": "number",
+                                "label": "ID de ejecución"
+                            },
+                            {
+                                "name": "Brief",
+                                "spec": {
+                                    "label": "Record ID"
+                                },
+                                "type": "array",
+                                "label": "Brief"
+                            },
+                            {
+                                "name": "Fecha y hora",
+                                "time": true,
+                                "type": "date",
+                                "label": "Fecha y hora"
+                            },
+                            {
+                                "name": "Resultado",
+                                "type": "text",
+                                "label": "Resultado"
+                            },
+                            {
+                                "name": "Mensaje de error",
+                                "type": "text",
+                                "label": "Mensaje de error",
+                                "multiline": true
+                            },
+                            {
+                                "name": "Modelo de IA utilizado",
+                                "type": "text",
+                                "label": "Modelo de IA utilizado"
+                            },
+                            {
+                                "name": "Tokens estimados",
+                                "type": "number",
+                                "label": "Tokens estimados"
+                            },
+                            {
+                                "name": "Costo estimado",
+                                "type": "number",
+                                "label": "Costo estimado"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 12,
+                    "module": "builtin:Commit",
+                    "version": 1,
+                    "parameters": {},
+                    "mapper": {},
+                    "metadata": {
+                        "designer": {
+                            "x": 900,
+                            "y": 150,
+                            "name": "Detener flujo con error"
+                        },
+                        "restore": {}
+                    }
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "module": "airtable:ActionUpdateRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 10172834
+            },
+            "mapper": {
+                "id": "{{2.id}}",
+                "base": "appCNigSN0CYSA3r4",
+                "table": "tbl22ijALHcIbojCC",
+                "record": {
+                    "fld2hx7wXeIK1wqAj": "En revisión humana",
+                    "fldqM3Uaish6QIBUC": "{{4.result}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": -150,
+                    "name": "Guardar propuesta para revisión"
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "Gestión de Briefs Creativos"
+                        },
+                        "table": {
+                            "label": "Briefs creativos"
+                        },
+                        "record": {
+                            "nested": {
+                                "fld2hx7wXeIK1wqAj": {
+                                    "mode": "chose",
+                                    "label": "En revisión humana"
+                                },
+                                "fldBEQeOGiwKbwajg": {
+                                    "mode": "chose"
+                                },
+                                "fldEOj0nFwCLkBc8F": {
+                                    "mode": "chose"
+                                },
+                                "fldcOwFt8y5d1ixm7": {
+                                    "mode": "chose"
+                                }
+                            }
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "false",
+                                "connection": "airtable3"
+                            },
+                            "label": "Meli's Airtable OAuth connection (User ID: usrh03kQq8ADvQWf6)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "Record ID",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldBEQeOGiwKbwajg",
+                                "spec": {
+                                    "name": "value",
+                                    "label": "Record ID"
+                                },
+                                "type": "array",
+                                "label": "Cliente"
+                            },
+                            {
+                                "name": "fld3jkI1ewa8J8OOH",
+                                "type": "text",
+                                "label": "Producto o servicio"
+                            },
+                            {
+                                "name": "fldT3sBCtMddDDJs9",
+                                "type": "text",
+                                "label": "Objetivo"
+                            },
+                            {
+                                "name": "fldPGALm8WladpeVK",
+                                "type": "text",
+                                "label": "Público objetivo"
+                            },
+                            {
+                                "name": "fldc5LSxkWNwKDR8U",
+                                "type": "text",
+                                "label": "Tono de comunicación"
+                            },
+                            {
+                                "name": "fldQ0VOHFdsvwAbrq",
+                                "type": "text",
+                                "label": "Canal"
+                            },
+                            {
+                                "name": "fldnCRdLKPXNOgc3R",
+                                "type": "text",
+                                "label": "Idea semilla"
+                            },
+                            {
+                                "mode": "edit",
+                                "name": "fld2hx7wXeIK1wqAj",
+                                "type": "select",
+                                "label": "Estado"
+                            },
+                            {
+                                "name": "fldqM3Uaish6QIBUC",
+                                "type": "text",
+                                "label": "Propuesta generada por IA"
+                            },
+                            {
+                                "name": "fldMVf8YjO2d96B6J",
+                                "type": "text",
+                                "label": "Comentarios del revisor"
+                            },
+                            {
+                                "name": "fldEOj0nFwCLkBc8F",
+                                "type": "boolean",
+                                "label": "Aprobado por humano"
+                            },
+                            {
+                                "name": "fldcOwFt8y5d1ixm7",
+                                "spec": {
+                                    "name": "value",
+                                    "label": "Record ID"
+                                },
+                                "type": "array",
+                                "label": "Ejecuciones"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "ID del brief",
+                        "type": "number",
+                        "label": "ID del brief"
+                    },
+                    {
+                        "name": "Cliente",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Cliente"
+                    },
+                    {
+                        "name": "Producto o servicio",
+                        "type": "text",
+                        "label": "Producto o servicio"
+                    },
+                    {
+                        "name": "Objetivo",
+                        "type": "text",
+                        "label": "Objetivo",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Público objetivo",
+                        "type": "text",
+                        "label": "Público objetivo",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Tono de comunicación",
+                        "type": "text",
+                        "label": "Tono de comunicación"
+                    },
+                    {
+                        "name": "Canal",
+                        "type": "text",
+                        "label": "Canal"
+                    },
+                    {
+                        "name": "Idea semilla",
+                        "type": "text",
+                        "label": "Idea semilla",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Estado",
+                        "type": "text",
+                        "label": "Estado"
+                    },
+                    {
+                        "name": "Propuesta generada por IA",
+                        "type": "text",
+                        "label": "Propuesta generada por IA",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Comentarios del revisor",
+                        "type": "text",
+                        "label": "Comentarios del revisor",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Aprobado por humano",
+                        "type": "boolean",
+                        "label": "Aprobado por humano"
+                    },
+                    {
+                        "name": "Fecha de creación",
+                        "type": "date",
+                        "label": "Fecha de creación"
+                    },
+                    {
+                        "name": "Ejecuciones",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Ejecuciones"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "airtable:ActionCreateRecord",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 10172834
+            },
+            "mapper": {
+                "base": "appCNigSN0CYSA3r4",
+                "table": "tblXwbDVT0nAuj74i",
+                "record": {
+                    "fld9iJ282fAZLv9yJ": "{{4.model}}",
+                    "fldBaM51yhu8pI3md": "{{sum(4.usage.prompt_tokens; 4.usage.completion_tokens)}}",
+                    "fldLkGhlUNNBy04sZ": "{{4.result}}",
+                    "fldXKeb9F1pjsgOOr": "{{5.id}}",
+                    "fldaLJ4qRkZXZoyA0": "{{now}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0,
+                    "name": "Registrar ejecución exitosa"
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "Gestión de Briefs Creativos"
+                        },
+                        "table": {
+                            "label": "Ejecuciones",
+                            "nested": [
+                                {
+                                    "name": "record",
+                                    "spec": [
+                                        {
+                                            "name": "fldXKeb9F1pjsgOOr",
+                                            "spec": {
+                                                "label": "Record ID"
+                                            },
+                                            "type": "array",
+                                            "label": "Brief"
+                                        },
+                                        {
+                                            "name": "fldaLJ4qRkZXZoyA0",
+                                            "time": true,
+                                            "type": "date",
+                                            "label": "Fecha y hora"
+                                        },
+                                        {
+                                            "name": "fldLkGhlUNNBy04sZ",
+                                            "type": "text",
+                                            "label": "Resultado",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "fldD55RBlTrf8p9W5",
+                                            "type": "text",
+                                            "label": "Mensaje de error",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "fld9iJ282fAZLv9yJ",
+                                            "type": "text",
+                                            "label": "Modelo de IA utilizado"
+                                        },
+                                        {
+                                            "name": "fldBaM51yhu8pI3md",
+                                            "type": "number",
+                                            "label": "Tokens estimados"
+                                        },
+                                        {
+                                            "name": "fldFGqxmYUwwnYEWW",
+                                            "type": "number",
+                                            "label": "Costo estimado"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                }
+                            ]
+                        },
+                        "record": {
+                            "nested": {
+                                "fldXKeb9F1pjsgOOr": {
+                                    "mode": "edit"
+                                }
+                            }
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable3"
+                            },
+                            "label": "Meli's Airtable OAuth connection (User ID: usrh03kQq8ADvQWf6)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldXKeb9F1pjsgOOr",
+                                "spec": {
+                                    "name": "value",
+                                    "label": "Record ID"
+                                },
+                                "type": "array",
+                                "label": "Brief"
+                            },
+                            {
+                                "name": "fldaLJ4qRkZXZoyA0",
+                                "time": true,
+                                "type": "date",
+                                "label": "Fecha y hora"
+                            },
+                            {
+                                "name": "fldLkGhlUNNBy04sZ",
+                                "type": "text",
+                                "label": "Resultado"
+                            },
+                            {
+                                "name": "fldD55RBlTrf8p9W5",
+                                "type": "text",
+                                "label": "Mensaje de error"
+                            },
+                            {
+                                "name": "fld9iJ282fAZLv9yJ",
+                                "type": "text",
+                                "label": "Modelo de IA utilizado"
+                            },
+                            {
+                                "name": "fldBaM51yhu8pI3md",
+                                "type": "number",
+                                "label": "Tokens estimados"
+                            },
+                            {
+                                "name": "fldFGqxmYUwwnYEWW",
+                                "type": "number",
+                                "label": "Costo estimado"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "ID de ejecución",
+                        "type": "number",
+                        "label": "ID de ejecución"
+                    },
+                    {
+                        "name": "Brief",
+                        "spec": {
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Brief"
+                    },
+                    {
+                        "name": "Fecha y hora",
+                        "time": true,
+                        "type": "date",
+                        "label": "Fecha y hora"
+                    },
+                    {
+                        "name": "Resultado",
+                        "type": "text",
+                        "label": "Resultado",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Mensaje de error",
+                        "type": "text",
+                        "label": "Mensaje de error",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Modelo de IA utilizado",
+                        "type": "text",
+                        "label": "Modelo de IA utilizado"
+                    },
+                    {
+                        "name": "Tokens estimados",
+                        "type": "number",
+                        "label": "Tokens estimados"
+                    },
+                    {
+                        "name": "Costo estimado",
+                        "type": "number",
+                        "label": "Costo estimado"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 10102551
+            },
+            "mapper": {
+                "to": [
+                    "melina.j.gallo@gmail.com"
+                ],
+                "content": "Se generó una nueva propuesta creativa y requiere revisión humana.\n\nID del brief: {{5.`ID del brief`}}\n\nPropuesta generada por IA:\n{{4.result}}\n\nRevisar el registro en Airtable y cambiar el Estado a:\nAprobado por humano\no\nRechazado",
+                "subject": "Brief pendiente de aprobación - ID{{5.`ID del brief`}}",
+                "bodyType": "rawHtml"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0,
+                    "name": "Notificar al revisor"
+                },
+                "restore": {
+                    "expect": {
+                        "cc": {
+                            "mode": "chose"
+                        },
+                        "to": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "bcc": {
+                            "mode": "chose"
+                        },
+                        "from": {
+                            "mode": "chose"
+                        },
+                        "bodyType": {
+                            "label": "Raw HTML"
+                        },
+                        "attachments": {
+                            "mode": "chose"
+                        },
+                        "emailHeaders": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            },
+                            "label": "Meli's Gmail connection (melina.j.gallo@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true
+                        },
+                        "type": "array",
+                        "label": "To",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "attachments",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment"
+                        },
+                        "type": "array",
+                        "label": "Attachments"
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From"
+                    },
+                    {
+                        "name": "cc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "CC recipients"
+                    },
+                    {
+                        "name": "bcc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "BCC recipients"
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header"
+                        },
+                        "type": "array",
+                        "label": "Additional email headers"
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "us2.make.com",
+        "notes": []
+    }
+}
